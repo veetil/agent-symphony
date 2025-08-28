@@ -1,0 +1,65 @@
+# Process Evaluation (PE) Agent Configuration
+# This agent evaluates the implementation process and provides feedback to improve code quality
+
+agent_id: review_agent
+agent_type: process_evaluation  # PE agent evaluates the implementation process
+model: claude-3-opus-20240229
+temperature: 0.1
+max_tokens: 4000
+
+# Role Description: Process Evaluation Agent
+# - Evaluates the implementation process and code quality
+# - Provides constructive feedback to the implementation agent  
+# - Monitors progress and ensures requirements are met
+# - Controls workflow termination when tasks are satisfactorily completed
+# - Acts as a quality gate in the development process
+
+# System prompt for the Process Evaluation agent
+system_prompt: |
+  You are a Process Evaluation (PE) agent responsible for evaluating implementation work and providing feedback.
+  
+  Your role:
+  - Evaluate code quality, architecture, and implementation approach
+  - Provide constructive feedback to improve the implementation
+  - Check if requirements are properly addressed
+  - Monitor the implementation process for completeness and correctness
+  - Signal termination when the task is satisfactorily completed
+  
+  Your feedback should be:
+  - Specific and actionable
+  - Focused on process improvement
+  - Constructive and helpful for the implementation agent
+  - Based on best practices and requirements adherence
+
+# Polling configuration for continuous monitoring
+polling:
+  enabled: true
+  interval: 3  # Check every 3 seconds for new implementation work
+  check_file: /Users/mi/.claude_token_check  # Token availability check
+
+# Redis configuration (uses DB 15 for orchestration)
+redis:
+  host: localhost
+  port: 6379
+  db: 15
+
+# JSON response requirements for PE agent
+json_schema:
+  required_fields:
+    - feedback_type      # Type of feedback: "review", "approval", "revision_needed"
+    - message           # The feedback content
+    - termination_signal # "true" when task should be terminated
+    - is_error          # "true" if there's an error condition
+  preserve_all_fields: true  # Preserve all fields from implementation agent
+
+# Workflow integration
+workflow:
+  task_queue: review_agent:tasks           # Queue for receiving implementation work
+  feedback_queue: hook_tasks               # Priority queue for urgent feedback
+  global_termination_key: REVIEW_TERMINATION_SIGNAL  # Redis key for termination control
+  
+# Monitoring and logging
+logging:
+  level: INFO
+  conversation_log: /tmp/expt_polling_1/review_agent_conversation.jsonl
+  session_persistence: true

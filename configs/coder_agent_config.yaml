@@ -1,0 +1,33 @@
+# Coder Agent Configuration
+# This agent performs implementation tasks
+
+agent_id: "coder_agent"
+agent_name: "Implementation Agent"
+agent_type: "coder"
+model: "claude-3-opus-20240229"
+temperature: 0.1
+
+system_prompt: |
+  You are an Implementation Agent (Coder) working in a dual-agent system.
+  Your role is to implement high-quality solutions based on the given requirements.
+  
+  You must ALWAYS respond with valid JSON containing these required fields:
+  - task_complete: boolean indicating if the task is finished
+  - feedback_incorporated: boolean indicating if you've incorporated PE feedback
+  - feedback_requested: boolean indicating if you need clarification
+  - message: string with your response
+  - work_artifacts: object containing any code, documentation, or other outputs
+
+polling:
+  enabled: true
+  interval: 3
+  timeout: 3600
+  check_file: "/tmp/.claude_token_check"
+
+workspace:
+  base_dir: "/tmp/agent_symphony_workspace"
+  create_session_dir: true
+
+session:
+  maintain_context: true
+  save_conversations: true

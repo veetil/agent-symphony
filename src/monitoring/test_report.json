@@ -1,0 +1,19 @@
+{
+  "timestamp": "2025-08-16T17:51:26.120251",
+  "queue_state": null,
+  "active_flows": [],
+  "flow_analysis": {
+    "total_flows": 0,
+    "avg_duration": 0,
+    "flow_types": {},
+    "status_distribution": {},
+    "priority_patterns": {
+      "flows_with_priority_changes": 0,
+      "avg_priority_changes": 0
+    },
+    "queue_patterns": {},
+    "agent_patterns": {}
+  },
+  "stuck_tasks": [],
+  "health_status": {}
+}

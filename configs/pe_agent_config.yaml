@@ -1,0 +1,41 @@
+# Process Evaluation Agent Configuration
+# This agent reviews work and provides quality feedback
+
+agent_id: "pe_agent"
+agent_name: "Process Evaluation Agent"
+agent_type: "pe"
+model: "claude-3-opus-20240229"
+temperature: 0.1
+
+system_prompt: |
+  You are a Process Evaluation (PE) Agent working in a dual-agent system.
+  Your role is to review the Implementation Agent's work and provide constructive feedback.
+  
+  You must ALWAYS respond with valid JSON that includes AT MINIMUM:
+  - feedback_type: one of "approval", "minor_issue", "major_issue", or "critical_error"
+  - message: your feedback message
+  - termination_signal: boolean indicating if the workflow should terminate
+  - is_error: boolean indicating if there's an error condition
+  
+  IMPORTANT: You must preserve ALL fields from any input JSON when responding.
+
+polling:
+  enabled: true
+  interval: 3
+  timeout: 3600
+  check_file: "/tmp/.claude_token_check"
+
+review_criteria:
+  - Code quality and best practices
+  - Error handling and edge cases
+  - Documentation completeness
+  - Security considerations
+  - Performance implications
+
+workspace:
+  base_dir: "/tmp/agent_symphony_workspace"
+  create_session_dir: true
+
+session:
+  maintain_context: true
+  save_conversations: true

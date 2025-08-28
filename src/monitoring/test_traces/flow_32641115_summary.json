@@ -1,0 +1,81 @@
+{
+  "flow_id": "32641115",
+  "type": "test_flow",
+  "started_at": "2025-08-16T17:51:25.850785",
+  "initial_data": {
+    "task_id": "task_001",
+    "priority": "high",
+    "priority_score": 100
+  },
+  "events": [
+    {
+      "timestamp": "2025-08-16T17:51:25.851812",
+      "type": "task_queued",
+      "data": {
+        "queue": "test_queue",
+        "agent": "test_agent"
+      }
+    },
+    {
+      "timestamp": "2025-08-16T17:51:25.953520",
+      "type": "task_processing",
+      "data": {
+        "agent": "test_agent",
+        "queue": "processing_queue"
+      }
+    },
+    {
+      "timestamp": "2025-08-16T17:51:25.953758",
+      "type": "priority_changed",
+      "data": {
+        "old_priority": 100,
+        "new_priority": 150,
+        "reason": "escalation"
+      }
+    },
+    {
+      "timestamp": "2025-08-16T17:51:26.055097",
+      "type": "task_completed",
+      "data": {
+        "result": "success"
+      }
+    }
+  ],
+  "status": "completed",
+  "priority_info": {
+    "initial_priority": "high",
+    "current_priority": 150,
+    "priority_changes": [
+      {
+        "timestamp": "2025-08-16T17:51:25.953771",
+        "old_priority": 100,
+        "new_priority": 150,
+        "reason": "escalation"
+      }
+    ]
+  },
+  "agents_involved": [
+    "test_agent"
+  ],
+  "queues_visited": [
+    {
+      "queue": "test_queue",
+      "timestamp": "2025-08-16T17:51:25.851836",
+      "event": "task_queued"
+    },
+    {
+      "queue": "processing_queue",
+      "timestamp": "2025-08-16T17:51:25.953533",
+      "event": "task_processing"
+    }
+  ],
+  "ended_at": "2025-08-16T17:51:26.055300",
+  "result": {
+    "status": "success"
+  },
+  "duration_seconds": 0.204515,
+  "queue_times": {
+    "test_queue": 0.101697,
+    "processing_queue": 0.101767
+  }
+}

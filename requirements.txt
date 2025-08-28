@@ -1,0 +1,14 @@
+# Agent Symphony Requirements
+# Core dependencies for multi-agent orchestration with Claude
+
+# Redis client for task queue management
+redis>=4.5.0
+
+# YAML configuration file parsing
+PyYAML>=6.0
+
+# JSON handling (built-in to Python, but documenting for clarity)
+# json - standard library
+
+# Development and testing (optional)
+pytest>=6.0.0

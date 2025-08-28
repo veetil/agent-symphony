@@ -1,0 +1,108 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+.venv/
+.ENV/
+
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# Jupyter Notebook
+.ipynb_checkpoints
+
+# pytest
+.pytest_cache/
+.coverage
+htmlcov/
+
+# mypy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Logs
+*.log
+logs/
+work-*.log
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+
+# Redis
+dump.rdb
+*.rdb
+
+# Workspace and temporary files
+/tmp/
+workspace/
+ml_agents_*/
+
+# Claude session files
+*.jsonl
+*.jsonl.bk*
+
+# Configuration backups
+*.yaml.backup
+*.yml.backup
+
+# Test outputs
+test_output/
+test_results/
+
+# Documentation build
+docs/_build/
+docs/_static/
+docs/_templates/
+
+# Local development
+local/
+scratch/
+sandbox/
+
+# Monitoring outputs
+monitoring_output/
+flow_traces/
+session_captures/
+
+# Internal documentation
+CLAUDE.md
+PUBLISHING_CHECKLIST.md
+MIGRATION.md
+
+# Claude workspace
+.claude/
